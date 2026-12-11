@@ -1,0 +1,22 @@
+{
+  "paper_analysis/phase18/run.py": "caf61ddc16b5da3143dec85e112e80742563e173967ffd11525e71244a30d6c4",
+  "paper_analysis/phase19/history_counterfactual.py": "cf7132f0211425336610a5765acae00dd3cd2d5c29170797a6a7ab8b1aa5d10d",
+  "paper_analysis/phase19/run.py": "e25728f82f2eb857acd45c02e00190af37e9f74e692c8fc3d007e4097602b53f",
+  "paper_analysis/phase19/validate.py": "0689e100c02fae9b24e97955333ac3b5407c2afcea4bdda27e9a246f6b9779a1",
+  "results/architecture_comparison_intervals.csv": "f94632e6d6276b603b44598d500e51a36c34208789a2cb69acdb734d650b06b6",
+  "results/diagnostic_variance.csv": "9a2f38cf654d3f2bdcb000a9e5b65122b513d68fb2563741ae81cc57842f0e9b",
+  "results/history_ranking_analysis.csv": "ea10529743ec917c0757fa6e059dfdd6ef679f77c50ce8dea2197689c6c65b1a",
+  "results/paired_ranking_intervals.csv": "1e48fc6e16360d54d295cd0c52167e8fab14e72520e68fbff02adaa5ef799b62",
+  "results/personalization_model_comparison.csv": "74e550dc79a33c2b6801ba0c7d717299fd651cb6b12ec668ebb52919e92ffc93",
+  "results/personalization_ranking_ci.csv": "8f23f452b31a611abb40a907a4a50b79d7ce22dfc4522f8624032af4f8facbe5",
+  "results/ranking_reference_levels.csv": "f39bce298337a6b60cf949bcfbc1acdc1030fa3b1cdb7dfaf9049af926478437",
+  "results/same_text_analysis.csv": "eb5814d35e52c7be18f84aa15f2f561854fd641c2a75d417dfe9096a91ffc17c",
+  "results/training_fold_gate_selection.csv": "ff86111bb437e5f000d0d3a5ca63b6b3ab445eeb9184f272a3533273945727c8",
+  "site/demo.html": "40482c5ac1a7439f40b7673d4a151ede65486680eeec7f628f3c30d4f27432d6",
+  "site/index.html": "3d92f41f5ce58c4b5350d3a091c9e015868fafc6f82eceba78951845d5996d2e",
+  "site/results.json": "cbe7d1eaa1b5d3bcc543e59e55e908e915ad7e3eed2ba15f5e629390eea9da1a",
+  "src/evaluate_models.py": "06e086bf990a29e69dcfab9304072ed3c0c0d7947f01e5191451c5a5cfacd02d",
+  "src/prepare_data.py": "d1f3794260a888181942453c9c7ca74773bc6f095870f9a29cead393a2d97ffd",
+  "src/run_notebook.py": "137110d882c9007ad77dce2a5d25823d6da494d25d4df40f8187269f758153c4",
+  "src/train_models.py": "527a63a7eb0a3a634de4c56ee82fb5ddcb375442539b42ca149c91f7edead3a6"
+}

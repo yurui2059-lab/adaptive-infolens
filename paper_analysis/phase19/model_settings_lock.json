@@ -1,0 +1,31 @@
+{
+  "analysis_spec_sha256": "74aaa4880e7ca0cbe15ff9e2ebbd56e0b90d441dec350ce56b8f1f8d7226cb3e",
+  "threshold": 10,
+  "locked_from": "original_training_readers_only",
+  "design": {
+    "seed": 42,
+    "primary_budget_pct": 20,
+    "budgets_pct": [
+      10,
+      20,
+      30
+    ],
+    "bootstrap_replicates": 10000,
+    "training_reader_folds": 3,
+    "M6_prior_penalty": 200,
+    "M7_thresholds_completed_trials": [
+      "never",
+      20,
+      10,
+      5,
+      1,
+      0
+    ],
+    "M7_text_model": "M2_context",
+    "M7_history_model": "M6",
+    "M7_selection_metric": "pooled out-of-fold micro Precision@20%",
+    "M7_tie_rule": "prefer less history-model use",
+    "crossed_holdout": "original reader and article train intersections vs original reader and article test intersections; rebuild histories per intersection",
+    "model_selection": "fixed M5/M6 specifications and ablations; tune only the M7 gate on reader-grouped training folds"
+  }
+}

@@ -1,0 +1,20 @@
+name: Archived evidence checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-archived-results:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python scripts/verify_release.py --out /tmp/adaptive-infolens-check
+      - uses: actions/upload-artifact@v4
+        with:
+          name: archived-evidence-check
+          path: /tmp/adaptive-infolens-check/

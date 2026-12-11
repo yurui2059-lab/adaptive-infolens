@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adaptive InfoLens · Beyond Surprisal</title>
+<meta name="description" content="A research prototype for eye-tracking-informed word-level reading highlights.">
+<style>
+:root{--ink:#172b2e;--muted:#52676a;--green:#145f54;--light:#edf7f2;--border:#d9e4df;--paper:#fafbf8;--blue:#346487;--orange:#a45d39;--shadow:0 10px 35px #18352a0a;font:16px/1.65 system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}a{color:var(--green);text-underline-offset:3px}a:hover{color:#083f36}a:focus-visible,button:focus-visible{outline:3px solid #1a7262;outline-offset:4px}button{font:inherit;cursor:pointer}
+.wrap{max-width:1170px;margin:auto;padding:0 28px}.nav{position:sticky;top:0;z-index:4;background:#fafbf8ef;border-bottom:1px solid var(--border);backdrop-filter:blur(12px)}.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:68px}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:750;letter-spacing:-.02em}.logo{background:#145f54;color:white;border-radius:12px;display:grid;place-items:center;width:36px;height:36px;font-size:22px;line-height:1}.links{display:flex;gap:23px;align-items:center;flex-wrap:wrap}.links a{text-decoration:none;font-size:.9rem}.version,.eyebrow{font-size:.74rem;font-weight:750;letter-spacing:.12em;text-transform:uppercase;color:var(--green)}.version{border:1px solid #b5d7c6;background:#e6f4ea;padding:4px 11px;border-radius:99px;letter-spacing:.06em}.hero{padding:76px 0 60px;background:radial-gradient(ellipse at 95% 8%,#d5eee4 0%,transparent 50%)}.hero-grid{display:grid;grid-template-columns:1.3fr .85fr;gap:40px;align-items:center}.hero h1{font-size:clamp(2.5rem,5.5vw,4.7rem);line-height:1.04;letter-spacing:-.055em;margin:12px 0 22px}.hero h1 span{color:var(--green)}.hero .lede{font-size:1.08rem;max-width:660px;color:var(--muted)}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}.button{display:inline-flex;align-items:center;justify-content:center;border:1px solid #acc7bc;border-radius:9px;padding:11px 19px;text-decoration:none;font-weight:700}.primary{color:white;background:var(--green);border-color:var(--green)}.primary:hover{color:white;background:#0c443d}.secondary{background:#fff;color:var(--green)}.sample{border-radius:19px;background:#fff;border:1px solid var(--border);box-shadow:var(--shadow);padding:24px}.sample h2{font-size:1rem;margin:0 0 9px}.sample p{font:1.25rem/2 Georgia,serif;letter-spacing:.015em;margin:10px 0;color:#253d3a}.sample mark{background:#d4eadd;border-radius:4px;box-shadow:inset 0 -2px #599b88;color:inherit;padding:1px 2px}.sample .note{font: .81rem/1.5 system-ui;color:var(--muted)}.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:28px 0 0}.stat{border:1px solid var(--border);padding:17px;background:#fff;border-radius:12px}.stat strong{display:block;font-size:1.8rem;line-height:1.2;letter-spacing:-.04em;font-variant-numeric:tabular-nums}.stat span{font-size:.83rem;color:var(--muted)}
+section{scroll-margin-top:95px;padding:54px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:23px}.section-head h2{font-size:clamp(1.65rem,3vw,2.25rem);letter-spacing:-.04em;line-height:1.2;margin:4px 0}.section-head p{margin:6px 0;color:var(--muted);max-width:750px}.card{border:1px solid var(--border);border-radius:16px;background:white;padding:24px;box-shadow:var(--shadow);min-width:0}.card h3{margin:0 0 8px;font-size:1.08rem}.card p{margin:6px 0;color:var(--muted)}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.step{display:inline-grid;place-items:center;width:30px;height:30px;background:#ebf5ed;border-radius:9px;color:var(--green);font-weight:750;margin-bottom:15px}.equation{padding:18px;border:1px dashed #adccbd;background:#f4faf5;border-radius:12px;color:var(--green);font-weight:650;margin-top:16px;text-align:center;font-size:1.1rem}
+.results{background:#eef4f0;border-block:1px solid var(--border)}.result-grid{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.seg{display:flex;gap:4px;padding:4px;background:#e7efea;border-radius:10px;width:max-content;max-width:100%;margin-bottom:18px}.seg button{border:0;background:transparent;border-radius:7px;color:var(--muted);padding:7px 15px;font-weight:650}.seg button[aria-pressed=true]{background:white;color:var(--green);box-shadow:0 1px 5px #0001}.barrow{margin:16px 0}.barlabel{display:flex;justify-content:space-between;align-items:center;gap:9px;font-size:.88rem}.barlabel strong{font-size:1.13rem;font-variant-numeric:tabular-nums}.track{height:14px;background:#eaf0ed;border-radius:7px;overflow:hidden}.fill{height:100%;border-radius:7px;background:var(--green);transition:width .25s}.fill.raw{background:#92a49c}.fill.direct{background:var(--blue)}.sub{font-size:.76rem;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}.callout{border-left:4px solid var(--green);padding:13px 16px;background:#e9f5ec;border-radius:0 10px 10px 0;margin-top:20px;font-size:.9rem}.callout.warn{border-color:var(--orange);background:#fcf2e9}.big{font-size:2.7rem;line-height:1.2;color:var(--green);font-weight:750;letter-spacing:-.06em;margin:12px 0}.table-box{overflow-x:auto}.table-box table{border-collapse:collapse;width:100%;font-size:.84rem;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.table-box th,.table-box td{padding:11px 9px;border-bottom:1px solid var(--border)}.table-box th:first-child,.table-box td:first-child{text-align:left}.table-box th{color:var(--muted);font-size:.76rem}.table-box tr.focus td{background:#edf7f0}.muted{font-size:.83rem;color:var(--muted)}.split{display:grid;grid-template-columns:1fr 1fr;gap:15px}.demo-preview{padding:32px;background:#153f38;color:white;border-radius:18px;display:grid;grid-template-columns:1fr .65fr;gap:25px;align-items:center}.demo-preview h2{font-size:2rem;line-height:1.2;margin:8px 0 12px}.demo-preview p{color:#d5e8e0}.demo-preview .eyebrow{color:#b6e1c8}.demo-preview .button{background:#fff;color:#145f54;border:0}.demo-icons{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.mini{background:#28554a;border-radius:9px;padding:13px 10px;text-align:center;font-size:.75rem}.mini strong{display:block;font-size:1.6rem;color:#d7f6df}.foot{border-top:1px solid var(--border);padding:26px 0 46px;color:var(--muted);font-size:.83rem}.foot p{max-width:900px}.tag{font-size:.78rem;font-weight:650;color:var(--green);padding:4px 9px;border:1px solid #c7decf;border-radius:99px;white-space:nowrap}.limit{border-left:3px solid #d7a47c;padding:0 0 0 15px;margin:12px 0}.limit b{display:block}.skip{position:absolute;left:8px;top:-100px;background:white;padding:10px}.skip:focus{top:8px;z-index:20}
+@media(max-width:840px){.hero-grid,.result-grid,.split,.demo-preview{grid-template-columns:1fr}.stat-grid{grid-template-columns:repeat(2,1fr)}.hero{padding:46px 0 35px}.cards{grid-template-columns:1fr}.nav .wrap{flex-wrap:wrap;padding-top:10px;padding-bottom:10px}.links{gap:15px}.section-head{align-items:start;flex-direction:column}.wrap{padding:0 18px}}
+@media(max-width:390px){.stat strong{font-size:1.4rem}.card{padding:17px}.links{gap:10px}.version{display:none}.barlabel{font-size:.78rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fill{transition:none}}
+</style>
+</head>
+<body>
+<a href="#main" class="skip">跳转到正文</a>
+<nav class="nav" aria-label="主导航"><div class="wrap"><a class="brand" href="#main"><span class="logo" aria-hidden="true">≋</span> Adaptive InfoLens</a><div class="links"><a href="#methods">研究方法</a><a href="#results">实验结果</a><a href="demo.html">交互实验室</a><span class="version">Research V3</span></div></div></nav>
+<main id="main">
+<header class="hero"><div class="wrap">
+<div class="hero-grid"><div>
+<div class="eyebrow">Beyond Surprisal · 数据科学研究</div>
+<h1>Beyond <span>Surprisal.</span></h1>
+<p class="lede">从语言模型惊讶度，走向基于真实眼动数据的阅读高亮优化。用有限的视觉提示，探索哪些词更可能产生较高的首遍加工负担。</p>
+<div class="actions"><a class="button primary" href="demo.html">打开交互实验室 ↗</a><a class="button secondary" href="#results">查看实验结果</a></div>
+</div>
+<div class="sample"><div class="eyebrow">Concept example</div><h2>不是所有难预测的词都同样值得高亮</h2><p>I drink a cup of <mark>coffee</mark>. The brain combines <mark>context</mark>, word frequency and past experience during reading.</p><div class="note">解释性原创示例（非模型预测、非 OneStop 实测数据）。真实冻结案例请进入实验室。</div></div></div>
+<div class="stat-grid"><div class="stat"><strong>360</strong><span>OneStop 读者</span></div><div class="stat"><strong>2,532,799</strong><span>正式词区观测</span></div><div class="stat"><strong>54</strong><span>独立留出读者</span></div><div class="stat"><strong>+6.78 pp</strong><span>M3 对 GPT-2 的 Precision 增量（20%）</span></div></div></div></header>
+<section id="methods"><div class="wrap"><div class="section-head"><div><div class="eyebrow">01 / Method</div><h2>从文本侧评分，到眼动负担排序</h2><p>原 InfoLens 的惊讶度提示提供基础信号。我们的比较基线使用 OneStop 发布的 GPT-2 分数，不是原 Qwen3 系统的端到端复现。</p></div><span class="tag">Frozen holdout evaluation</span></div>
+<div class="cards"><article class="card"><span class="step">1</span><h3>文本特征</h3><p>惊讶度、词长、词频、位置、标点构成词级输入。</p></article><article class="card"><span class="step">2</span><h3>估计首遍负担</h3><p>比较直接回归与双阶段结构，后者分别估计注视概率及条件时长。</p></article><article class="card"><span class="step">3</span><h3>固定高亮预算</h3><p>每次呈现选 K = ceil(词数 × 预算)，与实测首遍负担前 K 名比较。</p></article></div>
+<div class="equation">预测首遍整体负担（ms） = 注视概率 × 预测条件时长</div>
+</div></section>
+<section id="results" class="results"><div class="wrap">
+<div class="section-head"><div><div class="eyebrow">02 / Evidence · Phase 18</div><h2>相同高亮预算，比较真实命中率</h2><p>留出读者 54 人、379,249 个词区，3,486 次呈现。Precision@K 是所选词区与真实前 K 名重合的比例。</p></div></div>
+<div class="result-grid"><article class="card"><h3>Precision@K <span class="muted">（%）</span></h3><div class="seg" aria-label="结果高亮预算"><button data-budget="10" aria-pressed="false">10%</button><button data-budget="20" aria-pressed="true">20%</button><button data-budget="30" aria-pressed="false">30%</button></div><div id="ranking" aria-live="polite"></div><p class="muted">比例由冻结命中数 ÷ 实际预算选词数计算；差值为百分点。读者配对聚类 95% CI。</p></article>
+<article class="card"><h3>多特征模型的排序增益</h3><div class="big" id="delta">+6.78 pp</div><p id="interval">95% CI [6.34, 7.24] pp</p><div class="callout">支持在固定预算下改善首遍眼动负担排序，不能推导出理解或阅读效率已提高。</div><p class="muted">双阶段森林相对直接森林仅 +0.21 pp；双维区间跨零且模型训练量不同，无法分离架构本身的收益。</p></article></div>
+</div></section>
+<section id="personalization"><div class="wrap"><div class="section-head"><div><div class="eyebrow">03 / Personalization · Phase 19</div><h2>预测得更准 ≠ 高亮选得更准</h2><p>历史特征降低了总体时长误差，却很少改变段内排序。交互模型改变更多词，但未建立可靠的 Precision 增益。</p></div></div>
+<div class="split"><article class="card"><h3>历史信息的双重效果</h3><div class="big">−6.20 ms</div><p>M4 相对 M2_context 的整体 MAE；同时 Precision 仅 +0.032 pp。</p><div class="callout">同一试次中两者所选前 20% 词区平均重合 99.18%。</div></article><article class="card"><h3>更多个体差异，准确率仍不确定</h3><div class="big">99.04% → 94.78%</div><p>M4 → M6 同文跨读者高亮重合率。</p><div class="callout warn">M6 相对 M4 的 Precision +0.056 pp，95% CI [−0.047, 0.154]，区间跨零。</div></article></div>
+<article class="card" style="margin-top:15px"><h3>相同 20% 预算 · 历史模型比较</h3><div class="table-box"><table><thead><tr><th>Model</th><th>Precision (%)</th><th>整体 MAE (ms)</th><th>AUC</th><th>同文重合 (%)</th><th>相对 M4 (pp)</th></tr></thead><tbody id="history"></tbody></table></div><p class="muted">M5–M7 为离线实验；需要真实既往眼动历史，未实现在线实时推理。跨读者重合率按匹配文本等权。</p></article>
+</div></section>
+<section id="demo"><div class="wrap"><div class="demo-preview"><div><div class="eyebrow">04 / Interactive research demo</div><h2>用真实留出案例观察模型</h2><p>比较 GPT-2、双阶段 M3 与实测词级眼动负担；点击词区查看预先计算的分数。单例展示不代表全测试性能。</p><a class="button" href="demo.html">进入交互实验室 ↗</a></div><div class="demo-icons"><div class="mini"><strong>4</strong>阅读条件案例</div><div class="mini"><strong>10</strong>读者视图</div><div class="mini"><strong>3</strong>高亮预算</div></div></div></div></section>
+<section id="limitations"><div class="wrap"><div class="section-head"><div><div class="eyebrow">05 / Scope &amp; reproducibility</div><h2>研究边界与数据出处</h2></div></div><div class="split"><article class="card"><h3>研究边界</h3><div class="limit"><b>非干预实验</b>没有测试高亮对阅读速度、理解或记忆的因果效果。</div><div class="limit"><b>不是实时个性化阅读器</b>实验室展示冻结 M3 预测及真实眼动参照，不提供任意文章推理。</div><div class="limit"><b>探索性分析</b>追加统计使用已知留出结果，文章留出仅 4 篇。</div></article><article class="card"><h3>数据与原项目</h3><p><a href="https://github.com/dqy08/InfoLens/tree/b2fdca4c871c43dfdf48467bc81211fd8fb320cc">InfoLens upstream (b2fdca4)</a></p><p><a href="https://doi.org/10.1038/s41597-025-06272-2">Berzak et al. (2025), OneStop, Scientific Data</a></p><p><a href="https://lacclab.github.io/OneStop-Eye-Movements/">官方数据文档</a> · <a href="https://osf.io/2prdq/">OSF</a> · <a href="results.json" download>汇总结果 JSON</a></p><p class="muted">眼动数据 CC BY 4.0；底层文本及其附加标注 CC BY-SA 4.0。只展示匿名案例和聚合结果，不发布原始完整数据。</p></article></div></div></section>
+</main><footer class="foot"><div class="wrap"><strong>Adaptive InfoLens · Research prototype</strong><p>Introduction to Data Science 课程研究 · Phase 20 release candidate · 研究论文与贡献仍在内部审核。此网站不代表原 InfoLens 官方产品。实验数据未重新训练；来源为冻结 Phase 18 / 19 结果。</p></div></footer>
+<script id="results-data" type="application/json">{
+  "budget": {
+    "10": [
+      {
+        "name": "Raw Surprisal",
+        "hits": 8063,
+        "n": 39532,
+        "precision": 20.396134776889607
+      },
+      {
+        "name": "Direct M2",
+        "hits": 9638,
+        "n": 39532,
+        "precision": 24.3802489122736,
+        "delta": 3.984114135383993,
+        "low": 3.5055204946617624,
+        "high": 4.4650548096588265
+      },
+      {
+        "name": "Two-stage M3",
+        "hits": 10048,
+        "n": 39532,
+        "precision": 25.417383385611657,
+        "delta": 5.021248608722048,
+        "low": 4.503006304584052,
+        "high": 5.5609331970977305
+      }
+    ],
+    "20": [
+      {
+        "name": "Raw Surprisal",
+        "hits": 24347,
+        "n": 77284,
+        "precision": 31.5032865793696
+      },
+      {
+        "name": "Direct M2",
+        "hits": 28427,
+        "n": 77284,
+        "precision": 36.78251643289685,
+        "delta": 5.27922985352725,
+        "low": 4.828018943667309,
+        "high": 5.731832002854898
+      },
+      {
+        "name": "Two-stage M3",
+        "hits": 29585,
+        "n": 77284,
+        "precision": 38.280886082500906,
+        "delta": 6.7775995031313085,
+        "low": 6.338695591085841,
+        "high": 7.241649707327105
+      }
+    ],
+    "30": [
+      {
+        "name": "Raw Surprisal",
+        "hits": 47397,
+        "n": 115311,
+        "precision": 41.103624112183574
+      },
+      {
+        "name": "Direct M2",
+        "hits": 54208,
+        "n": 115311,
+        "precision": 47.010259212043955,
+        "delta": 5.906635099860377,
+        "low": 5.4699716512673815,
+        "high": 6.3429560047835105
+      },
+      {
+        "name": "Two-stage M3",
+        "hits": 55711,
+        "n": 115311,
+        "precision": 48.313690801397954,
+        "delta": 7.210066689214385,
+        "low": 6.821196645154207,
+        "high": 7.602882364347228
+      }
+    ]
+  },
+  "history": [
+    {
+      "name": "M2_context",
+      "precision": 36.82909787278091,
+      "mae": 87.49885235554616,
+      "auc": 0.6937933192221261,
+      "overlap": 99.80423038341031
+    },
+    {
+      "name": "M4",
+      "precision": 36.86144609492262,
+      "mae": 81.30001493746359,
+      "auc": 0.726203354896259,
+      "overlap": 99.04258924854607
+    },
+    {
+      "name": "M5",
+      "precision": 36.893794317064334,
+      "mae": 81.49274120411556,
+      "auc": 0.7285299624182461,
+      "overlap": 96.2150243462637,
+      "delta": 0.03234822214171109,
+      "low": -0.04006053267998122,
+      "high": 0.1070111659554177
+    },
+    {
+      "name": "M6",
+      "precision": 36.917085037006366,
+      "mae": 81.39968201510396,
+      "auc": 0.7289215102772705,
+      "overlap": 94.77671207324376,
+      "delta": 0.05563894208374308,
+      "low": -0.046650660877823845,
+      "high": 0.15434080630869457
+    },
+    {
+      "name": "M7",
+      "precision": 36.87956109932198,
+      "mae": 82.11866998985433,
+      "auc": 0.7247905308972897,
+      "overlap": 95.29428058026713,
+      "delta": 0.01811500439935821,
+      "low": -0.07482690662823135,
+      "high": 0.10876504150394009
+    }
+  ]
+}</script>
+<script>
+"use strict";
+const data=JSON.parse(document.getElementById("results-data").textContent);
+const fmt=(v,n=2)=>Number(v).toFixed(n);
+function selectBudget(b){
+ document.querySelectorAll("[data-budget]").forEach(x=>x.setAttribute("aria-pressed",String(x.dataset.budget===b)));
+ document.getElementById("ranking").replaceChildren(...data.budget[b].map((r,i)=>{
+ const row=document.createElement("div");row.className="barrow";
+ const label=document.createElement("div");label.className="barlabel";
+ const name=document.createElement("span");name.textContent=r.name;
+ const value=document.createElement("strong");value.textContent=fmt(r.precision)+"%";label.append(name,value);
+ const track=document.createElement("div");track.className="track";
+ const fill=document.createElement("div");fill.className="fill "+(["raw","direct","m3"][i]);fill.style.width=r.precision+"%";track.append(fill);
+ const sub=document.createElement("div");sub.className="sub";sub.textContent=r.hits.toLocaleString("en-US")+" / "+r.n.toLocaleString("en-US")+" hits"+(i?" · +"+fmt(r.delta)+" pp ["+fmt(r.low)+", "+fmt(r.high)+"]":"");
+ row.append(label,track,sub);return row;}));
+ const m=data.budget[b][2];document.getElementById("delta").textContent="+"+fmt(m.delta)+" pp";document.getElementById("interval").textContent="95% CI ["+fmt(m.low)+", "+fmt(m.high)+"] pp";
+}
+document.querySelectorAll("[data-budget]").forEach(x=>x.addEventListener("click",()=>selectBudget(x.dataset.budget)));
+selectBudget("20");
+for(const r of data.history){const tr=document.createElement("tr");if(r.name==="M6")tr.className="focus";const vals=[r.name,fmt(r.precision,3),fmt(r.mae),fmt(r.auc,4),fmt(r.overlap),r.delta===undefined?"—":(r.delta>=0?"+":"")+fmt(r.delta,3)+" ["+fmt(r.low,3)+", "+fmt(r.high,3)+"]"];for(const val of vals){const td=document.createElement("td");td.textContent=val;tr.append(td)}document.getElementById("history").append(tr)}
+</script>
+</body></html>

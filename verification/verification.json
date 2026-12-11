@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "aggregate_rows_checked": 9,
+  "history_models_checked": 5,
+  "demo_reader_budget_combinations": 30,
+  "frozen_sha256_checked": 20,
+  "history_mae_delta_ms": -6.198837418082576,
+  "history_precision_delta_pp": 0.03234822214170663,
+  "same_trial_overlap_pct": 99.17705408032809,
+  "between_reader_variance_pct": 84.74678836366871,
+  "within_trial_variance_pct": 7.708294392014962,
+  "scope": "Archived aggregate tables and precomputed demo only; no raw-data fit or new causal validation."
+}
